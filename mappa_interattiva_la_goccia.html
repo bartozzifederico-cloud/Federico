@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Goccia – Mappa Interattiva</title>
+
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+    }
+
+    header {
+      padding: 16px;
+      background: #1f7a4f;
+      color: white;
+      text-align: center;
+    }
+
+    #map {
+      width: 100%;
+      height: 80vh;
+    }
+
+    .legend {
+      padding: 12px;
+      background: white;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .legend div {
+      display: flex;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .color-box {
+      width: 14px;
+      height: 14px;
+      margin-right: 8px;
+      border-radius: 3px;
+    }
+
+    section {
+      padding: 16px;
+      background: white;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Parco La Goccia</h1>
+  <p>Mappa interattiva del progetto</p>
+</header>
+
+<div id="map"></div>
+
+<section>
+  <h2>Informazioni</h2>
+  <p>Questa mappa permette di esplorare le diverse aree del progetto La Goccia. Tocca le zone colorate per visualizzare le funzioni previste.</p>
+</section>
+
+<script>
+  // Inizializzazione mappa
+  const map = L.map('map', {
+    crs: L.CRS.Simple,
+    minZoom: -1
+  });
+
+  // Dimensioni immagine (da aggiornare se cambi mappa)
+  const imageWidth = 1080;
+  const imageHeight = 1800;
+
+  const bounds = [[0,0], [imageHeight, imageWidth]];
+
+  // Immagine della mappa
+  L.imageOverlay('mappa_la_goccia_mobile.png', bounds).addTo(map);
+
+  map.fitBounds(bounds);
+
+  // Layer interattivi di esempio
+  const residenze = L.rectangle([[600,200],[800,400]], {
+    color: '#4da6ff',
+    weight: 1,
+    fillOpacity: 0.5
+  }).addTo(map).bindPopup('<b>Residenze Universitarie</b>');
+
+  const aule = L.rectangle([[600,420],[800,620]], {
+    color: '#ff9933',
+    weight: 1,
+    fillOpacity: 0.5
+  }).addTo(map).bindPopup('<b>Aule e spazi didattici</b>');
+
+  const bosco = L.rectangle([[0,0],[500,1080]], {
+    color: '#5cb85c',
+    weight: 1,
+    fillOpacity: 0.3
+  }).addTo(map).bindPopup('<b>Bosco urbano</b>');
+
+  // Legenda
+  const legend = L.control({ position: 'bottomright' });
+
+  legend.onAdd = function () {
+    const div = L.DomUtil.create('div', 'legend');
+    div.innerHTML = `
+      <strong>Legenda</strong><br>
+      <div><span class="color-box" style="background:#5cb85c"></span>Bosco urbano</div>
+      <div><span class="color-box" style="background:#4da6ff"></span>Residenze</div>
+      <div><span class="color-box" style="background:#ff9933"></span>Aule</div>
+    `;
+    return div;
+  };
+
+  legend.addTo(map);
+</script>
+
+</body>
+</html>
